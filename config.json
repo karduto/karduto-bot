@@ -86,6 +86,13 @@
     "hasta": "2026-12-31",
     "historias": true,
     "posts": true,
-    "horarios": {}
-  }
+    "horarios": {
+      "2026-12-24": "Hoy atendemos hasta las 16:00 · mañana 25 de diciembre no operamos",
+      "2026-12-31": "Hoy atendemos hasta las 16:00 · el 1 de enero no operamos"
+    }
+  },
+  "closedDates": [
+    "2026-12-25",
+    "2027-01-01"
+  ]
 }

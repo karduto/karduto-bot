@@ -61,7 +61,7 @@ async function buildContext(slot, slotIndex) {
     rot: dayOfYear + slotIndex,
     photoFeed: pick(PHOTOS.t1, dayOfYear),
     tip: tipFor(dayOfYear, slotIndex),
-    note: hoursNote(weekday, slot.hour),
+    note: cfg.navidad?.horarios?.[now.date] ?? hoursNote(weekday, slot.hour),
     disclaimer: disclaimer(data.hh),
   };
 }
@@ -136,6 +136,7 @@ async function main() {
     if (!DRY) { w.story = isOpen(storyStatus(state, key, Date.now())); w.feed = w.feed && isOpen(feedStatus(state, key, Date.now())); }
     todo = w.story || w.feed ? [w] : [];
   } else todo = pendingWork(cfg, state, now);
+  if ((cfg.closedDates ?? []).includes(now.date) && !FORCE_DATE) { summary(`🚫 ${now.date} es día cerrado: no se publica nada.`); return; }
   if (!todo.length) { summary(`ℹ️ Hora de Chile ${now.date} ${pad(now.h)}:${pad(now.mi)}: nada pendiente.`); return; }
   summary(`▶️ Pendiente: ${todo.map(describe).join(", ")}`);
 
