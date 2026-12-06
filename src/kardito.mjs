@@ -3,10 +3,10 @@
 // Usa solo datos reales del bot (x.cur, x.mx, x.avg, x.rates, x.hh) y mantiene el aviso de tasa y el horario obligatorios.
 import { flag } from "./templates.mjs";
 
-const f = (n, d = 2) => n.toLocaleString("es-CL", { minimumFractionDigits: d, maximumFractionDigits: d });
+export const f = (n, d = 2) => n.toLocaleString("es-CL", { minimumFractionDigits: d, maximumFractionDigits: d });
 const pick = (arr, n) => arr[Math.abs(n) % arr.length];
-const IMG = (n) => `assets/kardito/${n}.webp`;
-const FONTS = [[500, "Poppins-Medium"], [600, "Poppins-SemiBold"], [700, "Poppins-Bold"], [800, "Poppins-ExtraBold"]]
+export const IMG = (n) => `assets/kardito/${n}.webp`;
+export const FONTS = [[500, "Poppins-Medium"], [600, "Poppins-SemiBold"], [700, "Poppins-Bold"], [800, "Poppins-ExtraBold"]]
   .map(([w, n]) => `@font-face{font-family:"Poppins";font-weight:${w};src:url("assets/fonts/${n}.ttf")}`).join("");
 const CSS = `${FONTS}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -20,10 +20,10 @@ body{width:1080px;height:1920px;font-family:"Poppins","Arial",sans-serif;color:#
 .pill{display:inline-flex;align-items:center;gap:14px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.22);border-radius:999px;font-weight:700}
 .live{width:16px;height:16px;border-radius:50%;background:#FDBB4A;box-shadow:0 0 0 7px rgba(253,187,74,.3)}
 .foot{font-weight:600;color:rgba(255,255,255,.78)}`;
-const page = (body) => `<!doctype html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080,height=1920"><style>${CSS}</style></head><body><div class="bg"></div><div class="dots"></div>${body}</body></html>`;
-const logo = `<img class="abs" src="assets/logos/iso-white.png" style="top:236px;left:64px;height:88px">`;
+export const page = (body) => `<!doctype html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080,height=1920"><style>${CSS}</style></head><body><div class="bg"></div><div class="dots"></div>${body}</body></html>`;
+export const logo = `<img class="abs" src="assets/logos/iso-white.png" style="top:236px;left:64px;height:88px">`;
 
-const spark = (rates, w, h) => {
+export const spark = (rates, w, h) => {
   const mn = Math.min(...rates), mx = Math.max(...rates), r = mx - mn || 1;
   const pts = rates.map((v, i) => `${(i / (rates.length - 1)) * w},${h - 14 - ((v - mn) / r) * (h - 28)}`);
   const last = pts[pts.length - 1].split(",");
@@ -32,7 +32,7 @@ const spark = (rates, w, h) => {
 
 // Poses por situación; rotan por día y franja para que no se repita siempre la misma
 // Las "variantes/…" salen de las hojas de Lovart (assets/kardito/variantes): 03-4 copa = «la más alta de 24 h», 03-5 lupa y 03-6 calculadora = tasa normal, 05-3 y 05-4 = bandera del corredor
-const V = (n) => `variantes/${n}`;
+export const V = (n) => `variantes/${n}`;
 // Las variantes traen objetos (bandera, copa, calculadora) que sobresalen del cuerpo: se ponen dentro del borde y no cortadas como las poses antiguas
 const RX = (pose, dflt) => (pose.startsWith("variantes/") ? 24 : dflt);
 const MOOD = { high: ["pose-vuelo", V("03-4-la-mas-alta-de-24-horas"), "vuelo-mensajero"], above: ["pose-saludo", "pose-aprobacion"], neutral: ["pose-celular", V("03-6-calculando"), "pose-senalando", V("03-5-comparando")] };

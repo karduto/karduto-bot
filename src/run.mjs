@@ -8,6 +8,7 @@ import { getSeries, ageMinutes } from "./data.mjs";
 import { hoursNote, tipFor, COLOMBIA_TIP, disclaimer } from "./info.mjs";
 import { CORRIDORS, buildStory, buildFeed, feedCaption } from "./templates.mjs";
 import { KARDITO_TEMPLATES } from "./kardito.mjs";
+import { temporada } from "./navidad.mjs";
 // plantillas con Kardito (kd, kc) o las de siempre (t1, t2, t3, c1)
 const storyHtml = (key, x) => (KARDITO_TEMPLATES[key] ? KARDITO_TEMPLATES[key](x) : buildStory(key, x));
 import { renderPage, closeBrowser } from "./render.mjs";
@@ -146,13 +147,16 @@ async function main() {
       const files = [];
       if (w.story) {
         const file = `${w.key}_${w.slot.corridor}_story.jpg`;
-        await renderPage(storyHtml(w.slot.template, x), { width: 1080, height: 1920, out: path.join("out", file) });
+        const nav = temporada(now.date, cfg.navidad); // temporada de Navidad: reemplaza la historia de las franjas 8, 11 y 14
+        const html = nav?.stories[w.slot.hour] ? nav.stories[w.slot.hour](x) : storyHtml(w.slot.template, x);
+        await renderPage(html, { width: 1080, height: 1920, out: path.join("out", file) });
         files.push({ kind: "STORY", file, stateKey: w.key });
       }
       if (w.feed) {
         const file = `${w.key}_${w.slot.corridor}_feed.jpg`;
-        await renderPage(buildFeed({ ...x, theme: x.themeFeed }), { width: 1080, height: 1350, out: path.join("out", file) });
-        files.push({ kind: "POST", file, text: feedCaption(x), stateKey: `${w.key}_feed` });
+        const navF = temporada(now.date, cfg.navidad);
+        await renderPage(navF?.feed ? navF.feed(x) : buildFeed({ ...x, theme: x.themeFeed }), { width: 1080, height: 1350, out: path.join("out", file) });
+        files.push({ kind: "POST", file, text: navF?.feed ? navF.lineaPost(navF.linea, feedCaption(x)) : feedCaption(x), stateKey: `${w.key}_feed` });
       }
       console.log("Generado:", files.map((f) => f.file).join(", "), "· tasa", x.cur, "de las", x.hh);
       ready.push({ w, x, files });

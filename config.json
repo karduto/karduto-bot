@@ -78,5 +78,14 @@
       "facebook",
       "tiktok"
     ]
+  },
+  "navidad": {
+    "_nota": "Temporada de Navidad con Kardito (src/navidad.mjs). Reemplaza historias de las 8, 11 y 14 h y el post de las 9 h. horarios = { 'AAAA-MM-DD': 'texto del horario' } para 24, 25, 31 y 1 de enero (hasta que se confirmen, esos días no se muestra horario).",
+    "activa": true,
+    "desde": "2026-12-07",
+    "hasta": "2026-12-31",
+    "historias": true,
+    "posts": true,
+    "horarios": {}
   }
 }
