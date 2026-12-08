@@ -88,7 +88,17 @@
     "posts": true,
     "horarios": {
       "2026-12-24": "Hoy atendemos hasta las 16:00 · mañana 25 de diciembre no operamos",
-      "2026-12-31": "Hoy atendemos hasta las 16:00 · el 1 de enero no operamos"
+      "2026-12-31": "Hoy atendemos hasta las 16:00 · el 1 de enero no operamos",
+      "2026-12-26": {
+        "cierra": 12,
+        "antes": "Hoy atendemos hasta las 12:00",
+        "despues": "Cerramos a las 12:00 · tu envío se procesa el lunes 28"
+      },
+      "2027-01-02": {
+        "cierra": 12,
+        "antes": "Hoy atendemos hasta las 12:00",
+        "despues": "Cerramos a las 12:00 · tu envío se procesa el lunes 4"
+      }
     }
   },
   "closedDates": [

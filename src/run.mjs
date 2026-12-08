@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
 import { getSeries, ageMinutes } from "./data.mjs";
-import { hoursNote, tipFor, COLOMBIA_TIP, disclaimer } from "./info.mjs";
+import { hoursNote, specialNote, tipFor, COLOMBIA_TIP, disclaimer } from "./info.mjs";
 import { CORRIDORS, buildStory, buildFeed, feedCaption } from "./templates.mjs";
 import { KARDITO_TEMPLATES } from "./kardito.mjs";
 import { temporada } from "./navidad.mjs";
@@ -61,7 +61,7 @@ async function buildContext(slot, slotIndex) {
     rot: dayOfYear + slotIndex,
     photoFeed: pick(PHOTOS.t1, dayOfYear),
     tip: tipFor(dayOfYear, slotIndex),
-    note: cfg.navidad?.horarios?.[now.date] ?? hoursNote(weekday, slot.hour),
+    note: specialNote(cfg.navidad?.horarios?.[now.date], slot.hour) ?? hoursNote(weekday, slot.hour),
     disclaimer: disclaimer(data.hh),
   };
 }

@@ -29,3 +29,6 @@ export const COLOMBIA_TIP = "tu familia recibe por Nequi o por transferencia a c
 
 export const disclaimer = (hh) =>
   `Tasa del momento de publicación (${hh}). Se actualiza automáticamente en tiempo real: la tasa real es la que ves en karduto.com.`;
+
+// horario especial de un día (config.json → navidad.horarios): texto fijo, o { cierra, antes, despues } para no decir "atendemos" cuando ya se cerró
+export const specialNote = (h, hour) => (h === undefined || typeof h === "string" ? h : hour < h.cierra ? h.antes : h.despues);

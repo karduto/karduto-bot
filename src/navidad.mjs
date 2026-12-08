@@ -133,7 +133,7 @@ export function temporada(date, cfg) {
   const cal = cfg.posts === false ? null : CALENDARIO[date];
   const horario = cfg.horarios?.[date];
   const especial = ESPECIALES.includes(date);
-  const nota = horario ?? (especial ? "" : undefined); // undefined = se usa la nota normal de info.mjs; "" = sin línea de horario
+  const nota = horario === undefined && especial ? "" : undefined; // undefined = se usa x.note (ya trae el horario especial según la hora); "" = sin línea de horario
   const titulos = ["Esta Navidad, que llegue a casa", "Tu aguinaldo viaja contigo", "Un abrazo que llega a casa", "Desde Chile, con cariño"];
   const hist = (layout, pos) => (x) => historia(layout, x, { date, fin, code: x.cor.flag === "VE" ? "BS" : x.cor.flag, nota: nota === undefined ? x.note : nota, pos,
     titulo: (cal && cal[0]) ?? titulos[(Number(date.slice(8)) + pos) % titulos.length] });
