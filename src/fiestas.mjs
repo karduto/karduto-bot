@@ -45,8 +45,29 @@ const CSS_FEED = `${FONTS}*{box-sizing:border-box;margin:0;padding:0}body{width:
 .card{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.22);border-radius:40px}.foot{font-weight:600;color:rgba(255,255,255,.8)}`;
 const pagina = (body) => `<!doctype html><html lang="es"><head><meta charset="UTF-8"><style>${CSS_FEED}</style></head><body><div class="bg"></div>${body}</body></html>`;
 
+// Días con foto (Pexels, uso comercial sin atribución) en vez de Kardito. Feed e historias usan personas distintas.
+// [archivo en assets/photos, posición del recorte]
+const FOTO_POST = {
+  "2026-12-22": ["fiestas_cena_arbol", "50% 40%"], "2026-12-24": ["fiestas_cena_velas", "50% 35%"], "2026-12-26": ["fiestas_padre_hija_arbol", "50% 30%"],
+  "2026-12-28": ["fiestas_llegada_puerta", "50% 45%"], "2026-12-31": ["fiestas_pareja_brindis", "50% 30%"], "2027-01-02": ["fiestas_familia_bebe_celular", "50% 30%"],
+};
+const FOTO_STORY = {
+  "2026-12-21": ["fiestas_mujer_llamada_arbol", "40% 30%"], "2026-12-23": ["fiestas_mujer_gorro_celular", "60% 35%"], "2026-12-25": ["fiestas_pareja_abrazo_arbol", "50% 30%"],
+  "2026-12-27": ["fiestas_amigas_brindis_arbol", "50% 35%"], "2026-12-29": ["fiestas_brindis_fiesta", "50% 30%"], "2026-12-30": ["fiestas_familia_arbol", "50% 30%"],
+  "2027-01-01": ["fiestas_padre_hija_abrazo", "50% 30%"],
+};
+const foto = ([f, pos], h, fade) => `<div class="abs" style="left:0;top:0;width:1080px;height:${h}px;background:url('assets/photos/${f}.jpg') ${pos}/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 ${fade}%,transparent 100%)"></div>
+  <div class="abs" style="left:0;top:0;width:1080px;height:${h}px;background:linear-gradient(180deg,rgba(3,3,87,.5) 0%,rgba(3,3,87,0) 20%,rgba(3,3,87,0) 45%,rgba(3,3,87,.35) 75%,rgba(3,3,87,0) 100%)"></div>`;
+export const conFoto = (date, kind) => !!(kind === "post" ? FOTO_POST : FOTO_STORY)[date];
+
 export function post(date) {
   const s = DIAS[date];
+  if (FOTO_POST[date]) return pagina(`${foto(FOTO_POST[date], 720, 45)}<img class="abs" src="assets/logos/iso-white.png" style="top:60px;left:64px;height:76px">
+    <div class="abs" style="left:64px;top:${s.fin ? 360 : 400}px;font-weight:700;font-size:34px;color:#FDBB4A;text-shadow:0 2px 12px rgba(3,3,87,.6)">${s.k}</div>
+    <div class="abs h" style="left:64px;top:${s.fin ? 408 : 448}px;width:950px;font-size:70px;text-shadow:0 4px 24px rgba(3,3,87,.6)">${s.t}</div>
+    <div class="abs" style="left:64px;right:64px;top:${s.fin ? 580 : 640}px">${tabla(s, false)}</div>
+    <div class="abs foot" style="left:64px;right:64px;bottom:96px;font-size:26px;color:#fff">Lo que ingreses fuera de horario se procesa el siguiente día operativo.</div>
+    <div class="abs foot" style="left:64px;bottom:44px;font-size:24px">@karduto · karduto.com</div>`);
   return pagina(`${luces(26)}<img class="abs" src="assets/logos/iso-white.png" style="top:110px;left:64px;height:76px">
     <div class="abs" style="left:64px;top:220px;font-weight:700;font-size:34px;color:#FDBB4A">${s.k}</div>
     <div class="abs h" style="left:64px;top:270px;width:600px;font-size:${s.t.length > 60 ? 66 : 76}px">${s.t}</div>
@@ -58,6 +79,12 @@ export function post(date) {
 
 export function story(date) {
   const s = DIAS[date];
+  if (FOTO_STORY[date]) return page(`${foto(FOTO_STORY[date], 1000, 50)}${logo}
+    <div class="abs" style="left:64px;top:700px;font-weight:700;font-size:42px;color:#FDBB4A;text-shadow:0 2px 12px rgba(3,3,87,.6)">${s.k}</div>
+    <div class="abs h" style="left:64px;top:756px;width:950px;font-size:76px;text-shadow:0 4px 24px rgba(3,3,87,.6)">${s.t}</div>
+    <div class="abs" style="left:64px;right:64px;top:${s.fin ? 960 : 1000}px">${tabla(s, s.fin)}</div>
+    <div class="abs" style="left:0;right:0;top:${s.fin ? 1575 : 1470}px;text-align:center"><span class="btn" style="font-size:38px;padding:26px 46px">COTIZAR EN KARDUTO.COM</span></div>
+    <div class="abs foot" style="left:90px;top:${s.fin ? 1705 : 1600}px;width:900px;font-size:26px;text-align:center">Lo que ingreses fuera de horario se procesa el siguiente día operativo</div>`);
   return page(`${luces(120)}${logo}
     <div class="abs" style="left:64px;top:380px;font-weight:700;font-size:42px;color:#FDBB4A">${s.k}</div>
     <div class="abs h" style="left:64px;top:440px;width:560px;font-size:72px">${s.t}</div>
