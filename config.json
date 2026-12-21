@@ -80,25 +80,15 @@
     ]
   },
   "navidad": {
-    "_nota": "Temporada de Navidad con Kardito (src/navidad.mjs). Reemplaza historias de las 8, 11 y 14 h y el post de las 9 h. horarios = { 'AAAA-MM-DD': 'texto del horario' } para 24, 25, 31 y 1 de enero (hasta que se confirmen, esos días no se muestra horario).",
+    "_nota": "Temporada de Navidad con Kardito (src/navidad.mjs). Reemplaza historias de las 8, 11 y 14 h y el post de las 9 h. horarios = { AAAA-MM-DD: texto } (confirmado 21-12: 24 y 31 hasta las 18:00; 25 y 1-ene cerrado en closedDates; 26 y 2-ene horario normal de sábado). El aviso diario del horario de fiestas va aparte: src/fiestas.mjs.",
     "activa": true,
     "desde": "2026-12-07",
     "hasta": "2026-12-31",
     "historias": true,
     "posts": true,
     "horarios": {
-      "2026-12-24": "Hoy atendemos hasta las 16:00 · mañana 25 de diciembre no operamos",
-      "2026-12-31": "Hoy atendemos hasta las 16:00 · el 1 de enero no operamos",
-      "2026-12-26": {
-        "cierra": 12,
-        "antes": "Hoy atendemos hasta las 12:00",
-        "despues": "Cerramos a las 12:00 · tu envío se procesa el lunes 28"
-      },
-      "2027-01-02": {
-        "cierra": 12,
-        "antes": "Hoy atendemos hasta las 12:00",
-        "despues": "Cerramos a las 12:00 · tu envío se procesa el lunes 4"
-      }
+      "2026-12-24": "Hoy atendemos hasta las 18:00 · mañana 25 de diciembre no operamos",
+      "2026-12-31": "Hoy atendemos hasta las 18:00 · el 1 de enero no operamos"
     }
   },
   "closedDates": [
